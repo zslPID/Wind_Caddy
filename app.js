@@ -18,7 +18,11 @@
     temp: document.getElementById("temp"),
     enable: document.getElementById("enable"),
     hint: document.getElementById("hint"),
-    updated: document.getElementById("updated")
+    updated: document.getElementById("updated"),
+    total: document.getElementById("total"),
+    windPart: document.getElementById("windPart"),
+    tempPart: document.getElementById("tempPart"),
+    aimHint: document.getElementById("aimHint")
   };
 
   var state = {
@@ -71,6 +75,7 @@
 
     var calm = w.speed < CALM_MPH;
     var arrowDeg;
+    var relForEffect = null;
 
     if (state.heading === null) {
       // No compass yet: north is up, arrow shows where the wind is blowing.
@@ -82,6 +87,7 @@
     } else {
       // Live: the way the phone points is up, arrow shows the wind against it.
       var rel = norm(w.from - state.heading);
+      relForEffect = rel;
       arrowDeg = rel + 180;
       el.topMark.textContent = "TARGET";
       el.headline.textContent = calm
@@ -98,6 +104,7 @@
     }
     el.arrow.style.transform = "rotate(" + arrowAngle + "deg)";
     el.arrow.classList.add("ready");
+    renderEffect(w, relForEffect);
     renderUpdated();
   }
 
@@ -169,6 +176,75 @@
       }
       // If we already have a reading, keep showing it.
     });
+  }
+
+  // ---------- Distance effect ----------
+  // Rules of thumb, all against a calm 75°F day:
+  //   headwind: about 1% longer per mph
+  //   tailwind: about 0.5% shorter per mph
+  //   temperature: about 1% longer per 10°F colder (shorter when warmer)
+  var BASE_TEMP_F = 75;
+  var HEAD_PCT_PER_MPH = 1;
+  var TAIL_PCT_PER_MPH = 0.5;
+  var TEMP_PCT_PER_10F = 1;
+
+  // Shown numbers only change when the real value moves clearly past the
+  // next whole percent, so they don't flicker as the phone wobbles.
+  var shown = {};
+  function steady(key, value) {
+    if (shown[key] === undefined || Math.abs(value - shown[key]) > 0.7) {
+      shown[key] = Math.round(value);
+    }
+    return shown[key];
+  }
+
+  function signed(n) {
+    if (n === 0) return "0%";
+    return (n > 0 ? "+" : "−") + Math.abs(n) + "%";
+  }
+
+  function windPercent(head) {
+    // head > 0: into you (plays longer). head < 0: behind you (plays shorter).
+    return head >= 0 ? head * HEAD_PCT_PER_MPH : head * TAIL_PCT_PER_MPH;
+  }
+
+  function tempPercent(tempF) {
+    return (BASE_TEMP_F - tempF) / 10 * TEMP_PCT_PER_10F;
+  }
+
+  function aimHint(cross) {
+    // cross > 0: wind from the right, pushes the ball left, so aim right.
+    var side = cross > 0 ? "right" : "left";
+    var c = Math.abs(cross);
+    if (c < 3) return "Aim straight";
+    if (c < 10) return "Aim a touch " + side;
+    return "Aim well " + side;
+  }
+
+  function renderEffect(w, rel) {
+    var tempPct = steady("temp", tempPercent(w.temp));
+    el.tempPart.textContent = "Temp " + signed(tempPct);
+
+    if (rel === null) {
+      el.windPart.textContent = "Wind: point at target";
+      el.total.textContent = playsText(tempPct);
+      el.aimHint.textContent = "";
+      return;
+    }
+
+    var r = rel * Math.PI / 180;
+    var head = w.speed * Math.cos(r);  // + into you, − behind you
+    var cross = w.speed * Math.sin(r); // + from the right, − from the left
+
+    var windPct = steady("wind", windPercent(head));
+    el.windPart.textContent = "Wind " + signed(windPct);
+    el.total.textContent = playsText(windPct + tempPct);
+    el.aimHint.textContent = aimHint(cross);
+  }
+
+  function playsText(total) {
+    if (total === 0) return "Plays about normal";
+    return "Plays " + Math.abs(total) + "% " + (total > 0 ? "longer" : "shorter");
   }
 
   // ---------- Live compass ----------

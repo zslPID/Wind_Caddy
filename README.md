@@ -9,6 +9,14 @@ Think of it as a caddy that only talks about wind. Open it on your iPhone, point
 2. **Point the phone at the target.** The arrow turns live with your phone, like a compass. Up is where you're pointing, and the arrow shows which way the wind is blowing across your shot.
 3. **Read the line.** Under the arrow is a plain line like *"12 mph, into you from the left"*, with wind speed, gusts and temperature below it.
 
+4. **See how it plays.** Below that, the app shows how much longer or shorter the shot plays, as a percentage, and which way to aim. For example: *"Plays 8% longer · Wind +6%, Temp +2% · Aim a touch left"*. It updates as you turn.
+
+These are rules of thumb against a calm 75°F day:
+- Headwind: about 1% longer per mph.
+- Tailwind: about 0.5% shorter per mph.
+- Temperature: about 1% longer for every 10°F colder than 75°F, and shorter when warmer.
+- Crosswind: under 3 mph aim straight, under 10 mph aim a touch into the wind, more than that aim well into it.
+
 On iPhone, tap **Enable compass** once the first time so Safari lets the page read the compass. After that there's nothing to tap.
 
 No typing and no GPS course maps. Just open and point.
