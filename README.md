@@ -9,7 +9,7 @@ Think of it as a caddy that only talks about wind. Open it on your iPhone, point
 2. **Point the phone at the target.** The arrow turns live with your phone, like a compass. Up is where you're pointing, and the arrow shows which way the wind is blowing across your shot.
 3. **Read the line.** Under the arrow is a plain line like *"12 mph, into you from the left"*, with wind speed, gusts and temperature below it.
 
-4. **See how it plays.** Below that, the app shows how much longer or shorter the shot plays, as a percentage, and which way to aim. For example: *"Plays 8% longer · Wind +6%, Temp +2% · Aim a touch left"*. It updates as you turn.
+4. **See how it plays.** Below that is one number for wind and temperature together, like *"Plays about 8% longer"*, and which way to aim, like *"Aim a touch left"*. The arrow is exact, but the words and the number use 8 slices of 45°, so they only change when you turn into a new slice.
 
 These are rules of thumb against a calm 75°F day:
 - Headwind: about 1% longer per mph.

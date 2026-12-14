@@ -20,8 +20,6 @@
     hint: document.getElementById("hint"),
     updated: document.getElementById("updated"),
     total: document.getElementById("total"),
-    windPart: document.getElementById("windPart"),
-    tempPart: document.getElementById("tempPart"),
     aimHint: document.getElementById("aimHint")
   };
 
@@ -188,21 +186,6 @@
   var TAIL_PCT_PER_MPH = 0.5;
   var TEMP_PCT_PER_10F = 1;
 
-  // Shown numbers only change when the real value moves clearly past the
-  // next whole percent, so they don't flicker as the phone wobbles.
-  var shown = {};
-  function steady(key, value) {
-    if (shown[key] === undefined || Math.abs(value - shown[key]) > 0.7) {
-      shown[key] = Math.round(value);
-    }
-    return shown[key];
-  }
-
-  function signed(n) {
-    if (n === 0) return "0%";
-    return (n > 0 ? "+" : "−") + Math.abs(n) + "%";
-  }
-
   function windPercent(head) {
     // head > 0: into you (plays longer). head < 0: behind you (plays shorter).
     return head >= 0 ? head * HEAD_PCT_PER_MPH : head * TAIL_PCT_PER_MPH;
@@ -221,30 +204,29 @@
     return "Aim well " + side;
   }
 
+  // The arrow stays exact, but the words and the percentage use 8 slices of
+  // 45° each, so they only change when you turn into a new slice.
   function renderEffect(w, rel) {
-    var tempPct = steady("temp", tempPercent(w.temp));
-    el.tempPart.textContent = "Temp " + signed(tempPct);
+    var tempPct = tempPercent(w.temp);
 
     if (rel === null) {
-      el.windPart.textContent = "Wind: point at target";
-      el.total.textContent = playsText(tempPct);
-      el.aimHint.textContent = "";
+      el.total.textContent = playsText(Math.round(tempPct));
+      el.aimHint.textContent = "Point at the target to add the wind";
       return;
     }
 
-    var r = rel * Math.PI / 180;
-    var head = w.speed * Math.cos(r);  // + into you, − behind you
-    var cross = w.speed * Math.sin(r); // + from the right, − from the left
+    var center = (Math.round(norm(rel) / 45) % 8) * 45;
+    var r = center * Math.PI / 180;
+    var head = w.speed * Math.cos(r);  // + into you, - behind you
+    var cross = w.speed * Math.sin(r); // + from the right, - from the left
 
-    var windPct = steady("wind", windPercent(head));
-    el.windPart.textContent = "Wind " + signed(windPct);
-    el.total.textContent = playsText(windPct + tempPct);
+    el.total.textContent = playsText(Math.round(windPercent(head) + tempPct));
     el.aimHint.textContent = aimHint(cross);
   }
 
   function playsText(total) {
     if (total === 0) return "Plays about normal";
-    return "Plays " + Math.abs(total) + "% " + (total > 0 ? "longer" : "shorter");
+    return "Plays about " + Math.abs(total) + "% " + (total > 0 ? "longer" : "shorter");
   }
 
   // ---------- Live compass ----------
