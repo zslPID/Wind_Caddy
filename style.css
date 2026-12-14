@@ -1,0 +1,121 @@
+/* Wind Caddy styles. Written by Claude. */
+:root {
+  --bg: #0f2418;
+  --panel: #173523;
+  --text: #f3f7f2;
+  --muted: #a9bfae;
+  --accent: #f5c542;
+  --arrow: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+main {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: calc(env(safe-area-inset-top) + 16px) 20px calc(env(safe-area-inset-bottom) + 16px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+header h1 { margin: 0; font-size: 1.4rem; letter-spacing: 0.02em; }
+header p { margin: 4px 0 0; }
+
+.muted { color: var(--muted); }
+.small { font-size: 0.9rem; margin: 0; }
+.tiny { font-size: 0.75rem; margin: 4px 0 0; }
+a { color: var(--muted); }
+
+.dial { width: min(78vw, 320px); aspect-ratio: 1; }
+
+.ring {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--panel) 60%, #12301f 100%);
+  border: 3px solid rgba(255, 255, 255, 0.15);
+}
+
+.mark {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+.mark.top { top: 8px; }
+
+.you {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.arrow {
+  position: absolute;
+  inset: 14%;
+  width: 72%;
+  height: 72%;
+  fill: var(--arrow);
+  transition: transform 0.15s linear;
+  opacity: 0.25;
+}
+.arrow.ready { opacity: 1; }
+
+.headline {
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin: 0;
+  min-height: 2em;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  width: 100%;
+}
+.stats div {
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 10px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.value { font-size: 1.3rem; font-weight: 700; }
+
+.aim {
+  width: 100%;
+  padding: 18px;
+  font-size: 1.3rem;
+  font-weight: 800;
+  border: none;
+  border-radius: 18px;
+  background: var(--accent);
+  color: #1d1d1d;
+  -webkit-tap-highlight-color: transparent;
+}
+.aim:active { transform: scale(0.98); }
+.aim[hidden] { display: none; }
+
+footer { margin-top: auto; }

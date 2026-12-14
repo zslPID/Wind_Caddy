@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!-- Wind Caddy: wind screen. Written by Claude. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0f2418">
+  <title>Wind Caddy</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Wind Caddy</h1>
+      <p id="place" class="muted">Finding you…</p>
+    </header>
+
+    <section class="dial" aria-live="polite">
+      <div class="ring">
+        <span class="mark top" id="topMark">N</span>
+        <svg id="arrow" class="arrow" viewBox="0 0 100 100" aria-hidden="true">
+          <!-- Points up: the way the wind is blowing -->
+          <path d="M50 8 L74 40 L58 40 L58 92 L42 92 L42 40 L26 40 Z"/>
+        </svg>
+        <span class="you">YOU</span>
+      </div>
+    </section>
+
+    <p id="headline" class="headline">Getting the wind…</p>
+
+    <section class="stats">
+      <div><span class="label">Wind</span><span id="speed" class="value">–</span></div>
+      <div><span class="label">Gusts</span><span id="gusts" class="value">–</span></div>
+      <div><span class="label">Temp</span><span id="temp" class="value">–</span></div>
+    </section>
+
+    <button id="enable" class="aim" type="button" hidden>Enable compass</button>
+    <p id="hint" class="muted small">Point the top of your phone at the target.</p>
+
+    <footer>
+      <p id="updated" class="muted small"></p>
+      <p class="muted tiny">Weather from <a href="https://open-meteo.com/">Open-Meteo</a></p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
