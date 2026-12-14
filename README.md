@@ -12,14 +12,6 @@ Think of it as a caddy that only talks about wind. Open it on your iPhone, point
 
 No typing and no GPS course maps. Just open, aim, and read.
 
-## Plan
-
-- [ ] Wind screen (location, live wind, compass Aim, arrow)
-- [ ] Clubs screen (distance and drift per club)
-- [ ] Your own club data
-- [ ] Optional extras
-
-The app will be hosted on GitHub Pages, so it runs straight from Safari with nothing to install.
 
 ## Honest limits
 
